@@ -1,4 +1,4 @@
-
+import os
 from flask import Flask, request, jsonify
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -343,7 +343,7 @@ if __name__ == "__main__":
     print("Total movies:", len(df))
 
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
